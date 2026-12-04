@@ -9,9 +9,8 @@ struct pegawai
     int point[6];
     int total_point;
     int masa_kerja;
-    int p1, p2, p3;
+    double p1, p2, p3;
     int tunjangan;
-    string kategori_tunjangan;// memiliki 3 kategori kinerja: dasar, baik, dan istimewa
 };
 
 // #1 menentukan gaji pokok berdasarkan grade
@@ -70,7 +69,8 @@ void komponen_tunjangan(pegawai* p){
         else{
             count = (*p).total_point;
         }
-        (*p).p2 = ((count - 1600)/800) * (get_IT(*p) * 70) /100;
+        double temp = (count - 1600)/800.0;
+        (*p).p2 = temp * get_IT(*p) * 70.0 /100.0;
         count = 0;// reset count
 
     }else {(*p).p2 = 0;}
@@ -80,7 +80,8 @@ void komponen_tunjangan(pegawai* p){
         (*p).p3 = 0;
     }else if((*p).total_point > 2400){
         count = (*p).total_point;
-        (*p).p3 = ((count - 2400)/800) * (get_IT(*p) * 70) /100;
+        double temp = (count - 2400) / 800.0;
+        (*p).p3 = temp * (get_IT(*p) * 70.0) / 100.0;
     }else {(*p).p3 = 0;}
 }
 
