@@ -10,7 +10,7 @@ struct pegawai
     int total_point;
     int masa_kerja;
     double p1, p2, p3;
-    int tunjangan;
+    double total_tunjangan;
 };
 
 // #1 menentukan gaji pokok berdasarkan grade
@@ -83,6 +83,7 @@ void komponen_tunjangan(pegawai* p){
         double temp = (count - 2400) / 800.0;
         (*p).p3 = temp * (get_IT(*p) * 70.0) / 100.0;
     }else {(*p).p3 = 0;}
+    (*p).total_tunjangan = (*p).p1 + (*p).p2 + (*p).p3 + tunjanganMasaKerja(*p);
 }
 
 //#5 fungsi kategori kinerja
@@ -99,15 +100,53 @@ string kategori_kinerja(pegawai p){
 // ==================== MAIN PROGRAM ==================== //
 int main(){
     int n;
-    cout << "Masukkan jumlah pegawai: ";
-    cin >> n;
+    string bulan[6] = {"Januari", "Februari", "Maret", "April", "Mei", "Juni"};
+    
+    while(true){
+        cout << "Masukkan jumlah pegawai: ";
+        cin >> n;
+        if(n > 0){
+            break;
+        }else{
+            cout << "Jumlah pegawai minimal 1, silakan ulangi." << endl;
+        }
+    }
     pegawai p[n];
     for(int i = 0; i < n; i++){
-        cout << "Masukkan nama pegawai ke-" << i+1 << ": ";
+        cout << "pegawai ke-" << i+1 << endl << endl;
+        cout << "Nama\t\t:";
         cin >> p[i].name;
-        cout << "Masukkan grade pegawai ke-" << i+1 << ": ";
-        cin >> p[i].grade;
-        cout << "Masukkan masa kerja pegawai ke-" << i+1 << ": ";
-        cin >> p[i].masa_kerja;
+
+        while(true){
+            cout << "Grade\t\t:";
+            cin >> p[i].grade;
+            if(p[i].grade >= 10 && p[i].grade <= 14){
+                break;
+            }else{
+                cout << "Grade harus antara 10-14, silakan ulangi." << endl;
+            }
+        }
+
+        while(true){
+            cout << "Masa kerja\t:";
+            cin >> p[i].masa_kerja;
+            if(p[i].masa_kerja >= 0 && p[i].masa_kerja <= 40){
+                break;
+            }else{
+                cout << "Masa kerja harus 0 sampai 40 tahun, silakan ulangi." << endl;
+            }
+        }
+       
+        for(int j = 0; j < 6; j++){
+            while(true){
+                cout << "Poin " << bulan[j] << "\t:";
+                cin >> p[i].point[j];
+                if(p[i].point[j] >= 0 && p[i].point[j] <= 600){
+                    break;
+                }else{
+                    cout << "Poin harus antara 0 sampai 600, silakan ulangi." << endl;
+                }
+            }
+        }
     }
 }
