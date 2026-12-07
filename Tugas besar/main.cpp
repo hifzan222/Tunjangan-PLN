@@ -13,6 +13,16 @@ struct pegawai
     double total_tunjangan;
 };
 
+string formatRupiah(double nominal)
+{
+    string angka = to_string(static_cast<long long>(nominal));
+    for (int posisi = static_cast<int>(angka.length()) - 3; posisi > 0; posisi -= 3)
+    {
+        angka.insert(posisi, ".");
+    }
+    return "Rp " + angka;
+}
+
 // #1 menentukan gaji pokok berdasarkan grade
 int get_IT(pegawai p)
 {
@@ -58,7 +68,8 @@ int poin_kinerja(pegawai *p)
 
 // #4 fungsi menghitung komponen tunjangan
 void komponen_tunjangan(pegawai* p){
-    (*p).p1 = (get_IT(*p) * 30) /100;
+    // menghitung p1
+    (*p).p1 = static_cast<int>((get_IT(*p) * 30) /100);
 
     // menghitung p2
     int count = 0;
@@ -70,7 +81,7 @@ void komponen_tunjangan(pegawai* p){
             count = (*p).total_point;
         }
         double temp = (count - 1600)/800.0;
-        (*p).p2 = temp * get_IT(*p) * 70.0 /100.0;
+        (*p).p2 = (temp * get_IT(*p) * 70.0 /100.0);
         count = 0;// reset count
 
     }else {(*p).p2 = 0;}
@@ -81,20 +92,32 @@ void komponen_tunjangan(pegawai* p){
     }else if((*p).total_point > 2400){
         count = (*p).total_point;
         double temp = (count - 2400) / 800.0;
-        (*p).p3 = temp * (get_IT(*p) * 70.0) / 100.0;
+        (*p).p3 = (temp * (get_IT(*p) * 70.0) / 100.0);
     }else {(*p).p3 = 0;}
-    (*p).total_tunjangan = (*p).p1 + (*p).p2 + (*p).p3 + tunjanganMasaKerja(*p);
+    (*p).total_tunjangan = ((*p).p1 + (*p).p2 + (*p).p3 + tunjanganMasaKerja(*p));
 }
 
 //#5 fungsi kategori kinerja
 string kategori_kinerja(pegawai p){
     if(p.total_point < 1600){
-        return "Dasar";
+        return "(Dasar)";
     }else if(p.total_point < 2400){
-        return "Baik";
+        return "(Baik)";
     }else{
-        return "Istimewa";
+        return "(Istimewa)";
     }
+}
+
+void profile(pegawai p){
+    cout << "Nama\t\t: " << p.name << endl;
+    cout << "Grade\t\t: " << p.grade << endl;
+    cout << "Masa kerja\t: " << p.masa_kerja << " tahun" << endl;
+    cout << "PK\t\t: " << poin_kinerja(&p) << " " << kategori_kinerja(p) << endl;
+    cout << "P1\t\t: " << formatRupiah(p.p1) << endl;
+    cout << "P2\t\t: " << formatRupiah(p.p2) << endl;
+    cout << "P3\t\t: " << formatRupiah(p.p3) << endl;
+    cout << "Tunjangan MK\t: " << formatRupiah(tunjanganMasaKerja(p)) << endl;
+    cout << "Total\t\t: " << formatRupiah(p.total_tunjangan) << endl;
 }
 
 // ==================== MAIN PROGRAM ==================== //
@@ -149,4 +172,9 @@ int main(){
             }
         }
     }
+
+    
+    poin_kinerja(&p[0]);
+    komponen_tunjangan(&p[0]);
+    profile(p[0]);
 }
