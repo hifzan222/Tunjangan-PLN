@@ -108,6 +108,7 @@ string kategori_kinerja(pegawai p){
     }
 }
 
+// # fungsi untuk menampilkan profil pegawai
 void profile(pegawai p){
     cout << "Nama\t\t: " << p.name << endl;
     cout << "Grade\t\t: " << p.grade << endl;
@@ -120,6 +121,23 @@ void profile(pegawai p){
     cout << "Total\t\t: " << formatRupiah(p.total_tunjangan) << endl;
 }
 
+void  table(pegawai* p, int n){
+    cout << "======================================================================" << endl;
+    cout << "| Nama | Grade | PK | Kategori | P1 | P2 | P3 | Masa Kerja | Total |" << endl;
+    cout << "======================================================================" << endl;
+    for(int i = 0; i < n; i++){
+        cout << "| " << p[i].name
+             << " | " << p[i].grade
+             << " | " << p[i].total_point
+             << " | " << kategori_kinerja(p[i])
+             << " | " << formatRupiah(p[i].p1)
+             << " | " << formatRupiah(p[i].p2)
+             << " | " << formatRupiah(p[i].p3)
+             << " | " << p[i].masa_kerja
+             << " | " << formatRupiah(p[i].total_tunjangan) << " |" << endl;
+    }
+    cout << "======================================================================" << endl;
+}
 // ==================== MAIN PROGRAM ==================== //
 int main(){
     int n;
@@ -173,8 +191,10 @@ int main(){
         }
     }
 
-    
-    poin_kinerja(&p[0]);
-    komponen_tunjangan(&p[0]);
-    profile(p[0]);
+
+    for(int i = 0; i < n; i++){
+        poin_kinerja(&p[i]);
+        komponen_tunjangan(&p[i]);
+    }
+    table(p, n);
 }
