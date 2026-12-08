@@ -123,6 +123,7 @@ void profile(pegawai p){
 }
 
 void  table(pegawai* p, int n){
+    cout << "REKAP TUNJANGAN (dalam Rp)" << endl;
     cout << "======================================================================" << endl;
     cout << "| Nama | Grade | PK | Kategori | P1 | P2 | P3 | Masa Kerja | Total |" << endl;
     cout << "======================================================================" << endl;
@@ -138,6 +139,50 @@ void  table(pegawai* p, int n){
              << " | " << formatRupiah(p[i].total_tunjangan) << " |" << endl;
     }
     cout << "======================================================================" << endl;
+}
+
+// shorting function untuk mengurutkan pegawai berdasarkan total tunjangan
+void bubleShort(pegawai*p, int n){
+    // dari yang terbesar ke terkecil
+     for(int i = 1; i < n; i++){
+        for(int j = 0; j < n-i; j++){
+            if(p[j].total_tunjangan < p[j+1].total_tunjangan){
+                pegawai temp = p[j];
+                p[j] = p[j+1];
+                p[j+1] = temp;
+            }
+        }
+    }
+}
+
+void jumlahKategori(pegawai p, int n){
+    int dasar = 0;
+    int baik = 0;
+    int istimewa = 0;
+    for(int i = 0; i < n; i++){
+        if (p.total_point < 1600){
+            dasar++;
+        }else if(p.total_point < 2400){
+            baik++;
+        }else{
+            istimewa++;
+        }
+    }
+
+}
+void statistik(pegawai* p, int n){
+    bubleShort(p,n);
+    // total anggaran
+    double total_anggaran = 0;
+    for(int i = 0; i < n; i++){
+        total_anggaran += p[i].total_tunjangan;
+    }
+    cout << "STATISTIK UNIT" << endl;
+    cout << "Total anggaran\t: " << formatRupiah(total_anggaran) << endl;
+    cout << "Rerata\t\t: " << formatRupiah(total_anggaran/n) << endl;
+    cout << "Tertinggi\t: " << p[0].name << " " << "(" << formatRupiah(p[0].total_tunjangan) << ")" << endl;
+    cout << "Terendah\t: " << p[n-1].name << ' ' << "(" << formatRupiah(p[n-1].total_tunjangan) << ")" << endl;
+    cout << "Dasar\t\t: " ;
 }
 // ==================== MAIN PROGRAM ==================== //
 int main(){
