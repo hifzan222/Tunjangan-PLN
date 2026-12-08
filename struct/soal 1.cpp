@@ -1,43 +1,25 @@
 #include <iostream>
 using namespace std;
 
-struct jam {
-    int hour;
-    int minute;
-    int second;
-};
-
-void inputJam(jam j) {
-
-    do {
-        cout << "Masukkan Nilai Hour (0-23) = ";
-        cin >> j.hour;
-    } while (j.hour < 0 || j.hour > 23);
-
-    do {
-        cout << "Masukkan Nilai Minute (0-59) = ";
-        cin >> j.minute;
-    } while (j.minute < 0 || j.minute > 59);
-
-    do {
-        cout << "Masukkan Nilai Second (0-59) = ";
-        cin >> j.second;
-    } while (j.second < 0 || j.second > 59);
-    
-    cout << "jam: ";
-    int arr[3] = {j.hour, j.minute, j.second};
-    for(int i = 0; i < 3; i++){
-        cout << arr[i] ;
-        if(i < 2){
-            cout << ":";
+void bubleShort(int p[], int n){
+     for(int i = 1; i < n; i++){
+        for(int j = 0; j < n-i; j++){
+            if(p[j] < p[j+1]){
+                int temp = p[j];
+                p[j] = p[j+1];
+                p[j+1] = temp;
+            }
         }
     }
 }
 
 int main() {
-    jam j;
-    
-    inputJam(j);
+    int array[] = {2,5,1,9,10};
+    int n = sizeof(array)/sizeof(array[0]);
+    bubleShort(array,n);
+    for(int i = 0; i<n;i++){
+        cout<<array[i]<<" ";
+    }
 
     return 0;
 }
