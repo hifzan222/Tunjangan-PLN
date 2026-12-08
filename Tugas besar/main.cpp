@@ -122,7 +122,7 @@ void profile(pegawai p){
     cout << "Total\t\t: " << formatRupiah(p.total_tunjangan) << endl;
 }
 
-void  table(pegawai* p, int n){
+void table(pegawai* p, int n){
     cout << "REKAP TUNJANGAN (dalam Rp)" << endl;
     cout << "Nama\tGrade\tPK\tKategori\tP1\t\tP2\t\tP3\t\tMasa Kerja\tTotal " << endl;
     for(int i = 0; i < n; i++){
@@ -185,7 +185,7 @@ void statistik(pegawai* p, int n){
     cout << "Terendah\t: " << p[n-1].name << ' ' << "(" << formatRupiah(p[n-1].total_tunjangan) << ")" << endl;
     cout << "Dasar\t\t: " << dasar << " orang" << endl;
     cout << "Baik\t\t: " << baik << " orang" << endl;
-    cout << "Istimewa\t\t: " << istimewa << " orang" << endl;
+    cout << "Istimewa\t: " << istimewa << " orang" << endl;
     cout << "Rerata masa kerja : " << (totalMasaKerja / n) << endl;
 }
 // ==================== MAIN PROGRAM ==================== //
