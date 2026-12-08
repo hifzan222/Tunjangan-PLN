@@ -100,9 +100,9 @@ void komponen_tunjangan(pegawai* p){
 
 //#5 fungsi kategori kinerja
 string kategori_kinerja(pegawai p){
-    if(p.total_point < 1600){
+    if(p.total_point <= 1600){
         return "(Dasar)";
-    }else if(p.total_point < 2400){
+    }else if(p.total_point < 2401){
         return "(Baik)";
     }else{
         return "(Istimewa)";
@@ -124,19 +124,17 @@ void profile(pegawai p){
 
 void  table(pegawai* p, int n){
     cout << "REKAP TUNJANGAN (dalam Rp)" << endl;
-    cout << "======================================================================" << endl;
-    cout << "| Nama | Grade | PK | Kategori | P1 | P2 | P3 | Masa Kerja | Total |" << endl;
-    cout << "======================================================================" << endl;
+    cout << "Nama\tGrade\tPK\tKategori\tP1\t\tP2\t\tP3\t\tMasa Kerja\tTotal " << endl;
     for(int i = 0; i < n; i++){
-        cout << "| " << p[i].name
-             << " | " << p[i].grade
-             << " | " << p[i].total_point
-             << " | " << kategori_kinerja(p[i])
-             << " | " << formatRupiah(p[i].p1)
-             << " | " << formatRupiah(p[i].p2)
-             << " | " << formatRupiah(p[i].p3)
-             << " | " << p[i].masa_kerja
-             << " | " << formatRupiah(p[i].total_tunjangan) << " |" << endl;
+        cout << p[i].name 
+             << "\t" << p[i].grade
+             << "\t" << p[i].total_point
+             << "\t" << kategori_kinerja(p[i])
+             << "\t" << formatRupiah(p[i].p1)
+             << "\t\t" << formatRupiah(p[i].p2)
+             << "\t\t" << formatRupiah(p[i].p3)
+             << "\t\t" << p[i].masa_kerja
+             << "\t" << formatRupiah(p[i].total_tunjangan) << endl;
     }
     cout << "======================================================================" << endl;
 }
@@ -155,34 +153,40 @@ void bubleShort(pegawai*p, int n){
     }
 }
 
-void jumlahKategori(pegawai p, int n){
-    int dasar = 0;
-    int baik = 0;
-    int istimewa = 0;
-    for(int i = 0; i < n; i++){
-        if (p.total_point < 1600){
+void statistik(pegawai* p, int n){
+    bubleShort(p,n);
+    // menghitung jumlah kategori
+    int dasar = 0, baik = 0, istimewa = 0;
+    for (int i = 0; i < n; i++) {
+        if (p[i].total_point <= 1600) {
             dasar++;
-        }else if(p.total_point < 2400){
+        } else if (p[i].total_point < 2401) {
             baik++;
-        }else{
+        } else {
             istimewa++;
         }
     }
 
-}
-void statistik(pegawai* p, int n){
-    bubleShort(p,n);
     // total anggaran
     double total_anggaran = 0;
     for(int i = 0; i < n; i++){
         total_anggaran += p[i].total_tunjangan;
+    }
+    
+    //rerata masa kerja
+    double totalMasaKerja = 0;
+    for(int i = 0; i < n; i++){
+        totalMasaKerja += p[i].masa_kerja;
     }
     cout << "STATISTIK UNIT" << endl;
     cout << "Total anggaran\t: " << formatRupiah(total_anggaran) << endl;
     cout << "Rerata\t\t: " << formatRupiah(total_anggaran/n) << endl;
     cout << "Tertinggi\t: " << p[0].name << " " << "(" << formatRupiah(p[0].total_tunjangan) << ")" << endl;
     cout << "Terendah\t: " << p[n-1].name << ' ' << "(" << formatRupiah(p[n-1].total_tunjangan) << ")" << endl;
-    cout << "Dasar\t\t: " ;
+    cout << "Dasar\t\t: " << dasar << " orang" << endl;
+    cout << "Baik\t\t: " << baik << " orang" << endl;
+    cout << "Istimewa\t\t: " << istimewa << " orang" << endl;
+    cout << "Rerata masa kerja : " << (totalMasaKerja / n) << endl;
 }
 // ==================== MAIN PROGRAM ==================== //
 int main(){
@@ -244,4 +248,5 @@ int main(){
     }
     
     table(p, n);
+    statistik(p,n);
 }
