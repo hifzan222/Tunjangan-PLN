@@ -94,6 +94,7 @@ void komponen_tunjangan(pegawai* p){
         double temp = (count - 2400) / 800.0;
         (*p).p3 = (temp * (get_IT(*p) * 70.0) / 100.0);
     }else {(*p).p3 = 0;}
+
     (*p).total_tunjangan = ((*p).p1 + (*p).p2 + (*p).p3 + tunjanganMasaKerja(*p));
 }
 
@@ -154,7 +155,7 @@ int main(){
     }
     pegawai p[n];
     for(int i = 0; i < n; i++){
-        cout << "pegawai ke-" << i+1 << endl << endl;
+        cout << "pegawai ke-" << i+1 << endl;
         cout << "Nama\t\t:";
         cin >> p[i].name;
 
@@ -196,5 +197,6 @@ int main(){
         poin_kinerja(&p[i]);
         komponen_tunjangan(&p[i]);
     }
+    
     table(p, n);
 }
