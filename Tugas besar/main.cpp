@@ -134,7 +134,7 @@ void table(pegawai* p, int n){
              << "   " << formatRupiah(p[i].p1)
              << "       " << formatRupiah(p[i].p2)
              << "       " << formatRupiah(p[i].p3)
-             << "       " << p[i].masa_kerja
+             << "       " <<  formatRupiah(tunjanganMasaKerja(p[i]))
              << "   " << formatRupiah(p[i].total_tunjangan) << endl;
     }
     cout << "======================================================================" << endl;
@@ -168,6 +168,7 @@ void bubleShort_mk(pegawai* p, int n){
     }
 }
 
+//fungsi untuk mengeluarkan statistik
 void statistik(pegawai* p, int n){
     bubleShort(p,n);
     // menghitung jumlah kategori
@@ -204,6 +205,7 @@ void statistik(pegawai* p, int n){
     cout << "Rerata masa kerja : " << (totalMasaKerja / n) << endl;
 }
 
+// untuk mengubah data yang dikoreksi
 void ubahMk(pegawai* p, int n){
     string user;
     bool temp = true;
@@ -236,6 +238,7 @@ void ubahMk(pegawai* p, int n){
     }
 
 }
+
 // ==================== MAIN PROGRAM ==================== //
 int main(){
     int n;
