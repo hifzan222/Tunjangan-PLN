@@ -124,17 +124,17 @@ void profile(pegawai p){
 
 void table(pegawai* p, int n){
     cout << "REKAP TUNJANGAN (dalam Rp)" << endl;
-    cout << "Nama\tGrade\tPK\tKategori\tP1\t\tP2\t\tP3\t\tMasa Kerja\tTotal " << endl;
+    cout << "Nama   Grade   PK  Kategori    P1      P2      P3      Masa Kerja  Total " << endl;
     for(int i = 0; i < n; i++){
         cout << p[i].name 
-             << "\t" << p[i].grade
-             << "\t" << p[i].total_point
-             << "\t" << kategori_kinerja(p[i])
-             << "\t" << formatRupiah(p[i].p1)
-             << "\t\t" << formatRupiah(p[i].p2)
-             << "\t\t" << formatRupiah(p[i].p3)
-             << "\t\t" << p[i].masa_kerja
-             << "\t" << formatRupiah(p[i].total_tunjangan) << endl;
+             << "   " << p[i].grade
+             << "   " << p[i].total_point
+             << "   " << kategori_kinerja(p[i])
+             << "   " << formatRupiah(p[i].p1)
+             << "       " << formatRupiah(p[i].p2)
+             << "       " << formatRupiah(p[i].p3)
+             << "       " << p[i].masa_kerja
+             << "   " << formatRupiah(p[i].total_tunjangan) << endl;
     }
     cout << "======================================================================" << endl;
 }
@@ -201,6 +201,27 @@ void statistik(pegawai* p, int n){
     cout << "Istimewa\t: " << istimewa << " orang" << endl;
     cout << "Rerata masa kerja : " << (totalMasaKerja / n) << endl;
 }
+
+void ubahMk(string user, pegawai* p, int n){
+    int counter = 0;
+    while (n > 0){
+        cout << "Nama pegawai yang dikoreksi: ";
+        cin >> user;
+        counter = 0;
+        for (int i = 0; i < n; i++){
+            if (user == p[i].name){
+                n = 0;
+                break;
+            }
+            if(n > 0){
+                cout << "Pegawai tidak ditemukan."<< endl;
+                counter ++;
+            }
+
+        }
+    }
+
+}
 // ==================== MAIN PROGRAM ==================== //
 int main(){
     int n;
@@ -263,10 +284,12 @@ int main(){
     table(p, n);
     statistik(p,n);
     bubleShort_mk(p,n);
-    cout << 'HASIL PENGURUTAN' << endl;
+    cout << "=================================================================" << endl;
+    cout << "HASIL PENGURUTAN" << endl;
     cout << "No\t" << "Nama\t" << "Masa kerja" << endl;
     for(int i = 0; i < n; i++){
         cout << i + 1 << "\t" << p[i].name << "\t" << p[i].masa_kerja << endl;
     }
+    
     return 0;
 }
