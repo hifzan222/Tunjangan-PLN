@@ -153,6 +153,19 @@ void bubleShort(pegawai*p, int n){
     }
 }
 
+void bubleShort_mk(pegawai* p, int n){
+    for(int i = 1; i < n; i++){
+        for(int j = 0; j < n-1;j++){
+            if(p[j].masa_kerja < p[j+1].masa_kerja){
+                pegawai temp = p[j];
+                p[j] = p[j+1];
+                p[j+1] = temp;
+            }
+
+        }
+    }
+}
+
 void statistik(pegawai* p, int n){
     bubleShort(p,n);
     // menghitung jumlah kategori
@@ -249,4 +262,11 @@ int main(){
     
     table(p, n);
     statistik(p,n);
+    bubleShort_mk(p,n);
+    cout << 'HASIL PENGURUTAN' << endl;
+    cout << "No\t" << "Nama\t" << "Masa kerja" << endl;
+    for(int i = 0; i < n; i++){
+        cout << i + 1 << "\t" << p[i].name << "\t" << p[i].masa_kerja << endl;
+    }
+    return 0;
 }
