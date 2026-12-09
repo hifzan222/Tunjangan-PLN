@@ -202,23 +202,31 @@ void statistik(pegawai* p, int n){
     cout << "Rerata masa kerja : " << (totalMasaKerja / n) << endl;
 }
 
-void ubahMk(string user, pegawai* p, int n){
-    int counter = 0;
-    while (n > 0){
+void ubahMk(pegawai* p, int n){
+    string user;
+    bool temp = true;
+    while (temp == true){
         cout << "Nama pegawai yang dikoreksi: ";
         cin >> user;
-        counter = 0;
         for (int i = 0; i < n; i++){
             if (user == p[i].name){
-                n = 0;
+                temp = false;
+                cout << "Masa kerja baru: ";
+                cin >> p[i].masa_kerja;
                 break;
             }
-            if(n > 0){
-                cout << "Pegawai tidak ditemukan."<< endl;
-                counter ++;
-            }
-
         }
+        if(temp == true){
+            cout << "Pegawai tidak ditemukan." << endl;
+        }
+    }
+    table(p,n);
+    statistik(p,n);
+    bubleShort_mk(p,n);
+    cout << "HASIL PENGURUTAN" << endl;
+    cout << "No\t" << "Nama\t" << "Masa kerja" << endl;
+    for(int i = 0; i < n; i++){
+        cout << i + 1 << "\t" << p[i].name << "\t" << p[i].masa_kerja << endl;
     }
 
 }
@@ -290,6 +298,7 @@ int main(){
     for(int i = 0; i < n; i++){
         cout << i + 1 << "\t" << p[i].name << "\t" << p[i].masa_kerja << endl;
     }
+    ubahMk(p,n);
     
     return 0;
 }
