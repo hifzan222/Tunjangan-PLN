@@ -122,6 +122,7 @@ void profile(pegawai p){
     cout << "Total\t\t: " << formatRupiah(p.total_tunjangan) << endl;
 }
 
+// fungsi menampilkan table
 void table(pegawai* p, int n){
     cout << "REKAP TUNJANGAN (dalam Rp)" << endl;
     cout << "Nama   Grade   PK  Kategori    P1      P2      P3      Masa Kerja  Total " << endl;
@@ -153,6 +154,7 @@ void bubleShort(pegawai*p, int n){
     }
 }
 
+// fungsi untuk mengurutkan Masa kerja
 void bubleShort_mk(pegawai* p, int n){
     for(int i = 1; i < n; i++){
         for(int j = 0; j < n-1;j++){
@@ -219,6 +221,10 @@ void ubahMk(pegawai* p, int n){
         if(temp == true){
             cout << "Pegawai tidak ditemukan." << endl;
         }
+    }
+     for(int i = 0; i < n; i++){
+        poin_kinerja(&p[i]);
+        komponen_tunjangan(&p[i]);
     }
     table(p,n);
     statistik(p,n);
