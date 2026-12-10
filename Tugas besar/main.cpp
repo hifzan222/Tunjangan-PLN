@@ -1,4 +1,5 @@
 #include <iostream>
+#include <iomanip>
 #include <string>
 using namespace std;
 
@@ -123,21 +124,31 @@ void profile(pegawai p){
 }
 
 // fungsi menampilkan table
-void table(pegawai* p, int n){
-    cout << "REKAP TUNJANGAN (dalam Rp)" << endl;
-    cout << "Nama   Grade   PK  Kategori    P1      P2      P3      Masa Kerja  Total " << endl;
-    for(int i = 0; i < n; i++){
-        cout << p[i].name 
-             << "   " << p[i].grade
-             << "   " << p[i].total_point
-             << "   " << kategori_kinerja(p[i])
-             << "   " << formatRupiah(p[i].p1)
-             << "       " << formatRupiah(p[i].p2)
-             << "       " << formatRupiah(p[i].p3)
-             << "       " <<  formatRupiah(tunjanganMasaKerja(p[i]))
-             << "   " << formatRupiah(p[i].total_tunjangan) << endl;
+void table(pegawai* p, int n) {
+    cout << "REKAP TUNJANGAN (dalam Rp)" << endl << endl;
+
+    cout << left
+         << setw(12) << "Nama"
+         << setw(8)  << "Grade"
+         << setw(8)  << "PK"
+         << setw(12) << "Kategori"
+         << setw(18) << "P1"
+         << setw(18) << "P2"
+         << setw(18) << "P3"
+         << setw(18) << "Masa Kerja"
+         << setw(18) << "Total" << endl;
+
+    for (int i = 0; i < n; i++) {
+        cout << left << setw(12) << p[i].name
+             << setw(8) << p[i].grade
+             << setw(8) << p[i].total_point
+             << setw(12) << kategori_kinerja(p[i])
+             << setw(18) << formatRupiah(p[i].p1)
+             << setw(18) << formatRupiah(p[i].p2)
+             << setw(18) << formatRupiah(p[i].p3)
+             << setw(18) << formatRupiah(tunjanganMasaKerja(p[i]))
+             << setw(18) << formatRupiah(p[i].total_tunjangan) << endl;
     }
-    cout << "======================================================================" << endl;
 }
 
 // shorting function untuk mengurutkan pegawai berdasarkan total tunjangan
